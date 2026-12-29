@@ -2,5 +2,10 @@
 
 require "qdumpfs"
 
-Qdumpfs::Command.run(ARGV)
+begin
+  Qdumpfs::Command.run(ARGV)
+rescue Interrupt
+  warn "qdumpfs: interrupted"
+  exit 130
+end
 
